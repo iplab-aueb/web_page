@@ -58,37 +58,67 @@
         .lang-toggle a { color: var(--brand-dark); text-decoration: none; }
         .lang-toggle a:hover { text-decoration: underline; }
 
-        /* ── Nav ── */
-        nav {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
+        /* ── Page wrapper: sidebar + content ── */
+        .page-wrapper {
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
+            align-items: flex-start;
+            max-width: 1060px;
+            margin: 2rem auto;
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        /* ── Vertical sidebar nav ── */
+        nav {
+            width: 160px;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: sticky;
+            top: 1.5rem;
+        }
+        nav .nav-title {
+            background: var(--brand);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.6rem 1rem;
         }
         nav a {
-            padding: 0.75rem 1rem;
+            display: block;
+            padding: 0.65rem 1rem;
             font-size: 0.88rem;
             color: var(--text-muted);
             text-decoration: none;
-            border-bottom: 2px solid transparent;
-            transition: color .15s, border-color .15s;
+            border-left: 3px solid transparent;
+            transition: color .15s, border-color .15s, background .15s;
         }
         nav a:hover, nav a.active {
             color: var(--brand);
-            border-bottom-color: var(--brand);
+            border-left-color: var(--brand);
+            background: #fdf2f2;
+            text-decoration: none;
         }
 
         /* ── Main card ── */
         main {
-            max-width: 900px;
-            margin: 2rem auto;
+            flex: 1;
+            min-width: 0;
             padding: 2rem;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 640px) {
+            .page-wrapper { flex-direction: column; }
+            nav { width: 100%; position: static; }
         }
 
         /* ── Inner page header (Hermes + title) ── */
@@ -273,36 +303,45 @@
     </div>
 </div>
 
-<!-- ══════════════ NAV ══════════════ -->
+<!-- ══════════════ DEPT BANNER ══════════════ -->
+<div style="background:#ffffff; border-bottom:1px solid #dde1f0; padding:0.6rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+
+    <!-- Left: Department of Informatics -->
+    <div style="flex:1; text-align:left; line-height:1.35;">
+        <a href="http://www.cs.aueb.gr/" target="_blank" style="text-decoration:none;">
+            <span style="display:block; font-size:0.75rem; font-weight:700; color:#1a1a2e; text-transform:uppercase; letter-spacing:0.04em;">Department of Informatics</span>
+            <span style="display:block; font-size:0.7rem; color:#555577;">Athens University of Economics and Business</span>
+        </a>
+    </div>
+
+    <!-- Center: cs.png logo -->
+    <div style="flex-shrink:0;">
+        <a href="https://www.dept.aueb.gr/en/cs" target="_blank">
+            <img src="data:image/png;base64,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" alt="School of Information Sciences & Technology – Department of Informatics" style="height:56px; display:block;">
+        </a>
+    </div>
+
+    <!-- Right: Information Processing Laboratory -->
+    <div style="flex:1; text-align:right; line-height:1.35;">
+        <a href="#" style="text-decoration:none;">
+            <span style="display:block; font-size:0.75rem; font-weight:700; color:#1a1a2e; text-transform:uppercase; letter-spacing:0.04em;">Information Processing Laboratory</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- ══════════════ PAGE WRAPPER ══════════════ -->
+<div class="page-wrapper">
+
+<!-- ══════════════ SIDEBAR NAV ══════════════ -->
 <nav>
-    <a href="nlp_page.html">Home</a>
-    <a href="contact.html">Contact</a>
-    <a href="members.html">Members</a>
+    <div class="nav-title">Menu</div>
+    <a href="#members">Members</a>
     <a href="news.html">News</a>
-    <a href="projects.html">Projects</a>
-    <a href="publications.html">Publications</a>
-    <a href="software_data.html">Software &amp; Data</a>
-    <a href="theses.html">Theses</a>
 </nav>
 
 <!-- ══════════════ MAIN ══════════════ -->
 <main>
-
-    <!-- Inner page header -->
-    <header>
-        <div class="icon-container">
-            <a href="https://www.aueb.gr">
-                <img src="resources/hermes.jpg" alt="Hermes" />
-            </a>
-        </div>
-        <div class="header-text">
-            <h1>Information Processing Laboratory</h1>
-            <p>
-                <a href="http://www.cs.aueb.gr/">Department of Informatics</a> –
-                <a href="http://www.aueb.gr/">Athens University of Economics and Business</a>
-            </p>
-        </div>
-    </header>
 
     <!-- ── About ── -->
     <h2>About the Laboratory</h2>
@@ -369,7 +408,7 @@
     </div>
 
     <!-- ── Members ── -->
-    <h2>Members</h2>
+    <h2 id="members">Members</h2>
 
     <h3>Faculty &amp; Staff</h3>
     <p>The following faculty (DEP) and laboratory teaching staff (EDIP) of the Department of Informatics are affiliated with the Laboratory:</p>
@@ -464,6 +503,8 @@
 
 </main>
 
+</div><!-- /.page-wrapper -->
+
 <!-- ══════════════ FOOTER ══════════════ -->
 <footer>
     <div class="footer-grid">
@@ -479,7 +520,7 @@
         <div class="footer-col">
             <h4>Links</h4>
             <a href="nlp_page.html">Home</a>
-            <a href="members.html">Members</a>
+            <a href="#members">Members</a>
             <a href="publications.html">Publications</a>
             <a href="projects.html">Projects</a>
             <a href="software_data.html">Software &amp; Data</a>
@@ -511,12 +552,9 @@
         <div class="footer-col">
             <h4>Credits</h4>
             <p><em>Developed by:</em></p>
-            <a href="https://www.linkedin.com/in/dimtsirmpas/" target="_blank">D. Tsirmpas</a>
-            <a href="http://galanisd.github.io" target="_blank">D. Galanis</a>
-            <p><em>Maintained by:</em></p>
-            <a href="https://www.linkedin.com/in/christos-e-vlachos/" target="_blank">Ch. Vlachos</a>
-            <a href="https://www.linkedin.com/in/n-nikolaidis/" target="_blank">N. Nikolaidis</a>
-            <a href="https://www.linkedin.com/in/sofia-eleftheriou/" target="_blank">S. Eleftheriou</a>
+            <span style="color:rgba(255,255,255,0.75);">Thanos Katsiolis</span>
+            <p style="margin-top:0.4rem"><em>Maintained by:</em></p>
+            <span style="color:rgba(255,255,255,0.75);">Thanos Katsiolis</span>
         </div>
     </div>
 
