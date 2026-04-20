@@ -1,0 +1,508 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Information Processing Laboratory – AUEB</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="Language" content="en">
+    <meta name="keywords" content="Information Processing Laboratory, NLP, Machine Learning, AUEB, Athens University of Economics and Business">
+    <meta name="description" content="Information Processing Laboratory – Department of Informatics, AUEB">
+    <link rel="icon" type="image/x-icon" href="resources/hermes_icon.jpg">
+    <style>
+        /* ── Design tokens (matches style.css) ── */
+        :root {
+            --brand:      #762124;
+            --brand-dark: #762124;
+            --text:       #1a1a2e;
+            --text-muted: #555577;
+            --bg:         #f5f6fa;
+            --surface:    #ffffff;
+            --border:     #dde1f0;
+            --nav-bg:     #762124;
+            --accent:     #a01e07;
+            --radius:     8px;
+            --shadow:     0 1px 4px rgba(0,0,0,.08);
+            --icon-size:  5rem;
+            --icon-radius:0.5rem;
+            --icon-bg:    rgba(255,255,255,.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* ── Top header ── */
+        #top_header {
+            background: var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            gap: 1rem;
+            padding: 0.5rem 2rem;
+        }
+        .logo_img { height: 56px; display: block; }
+
+        .lang-toggle {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: var(--icon-radius);
+            font-size: 0.85rem;
+        }
+        .lang-toggle a { color: var(--brand-dark); text-decoration: none; }
+        .lang-toggle a:hover { text-decoration: underline; }
+
+        /* ── Nav ── */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: color .15s, border-color .15s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--brand);
+            border-bottom-color: var(--brand);
+        }
+
+        /* ── Main card ── */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* ── Inner page header (Hermes + title) ── */
+        main > header {
+            background: var(--nav-bg);
+            padding: 0.25rem 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+        }
+        .icon-container {
+            width: var(--icon-size);
+            height: var(--icon-size);
+            border-radius: var(--icon-radius);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: var(--icon-bg);
+            flex-shrink: 0;
+        }
+        .icon-container img { width: 100%; height: 100%; object-fit: cover; }
+        .header-text h1 { font-size: 1.2rem; font-weight: 600; color: #fff; }
+        .header-text p  { font-size: 0.85rem; color: rgba(255,255,255,.7); }
+        .header-text a  { color: rgba(255,255,255,.85); text-decoration: none; }
+        .header-text a:hover { color: #fff; text-decoration: underline; }
+
+        /* ── Section headings ── */
+        main h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        main h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        main p { margin-bottom: 1rem; }
+
+        main ul {
+            margin: 0.5rem 0 1rem 1.25rem;
+        }
+        main li { margin-bottom: 0.4rem; }
+
+        a { color: var(--brand); text-decoration: none; }
+        a:hover { text-decoration: underline; color: var(--brand-dark); }
+
+        /* ── Director highlight ── */
+        .director-box {
+            background: #fdf2f2;
+            border-left: 3px solid var(--accent);
+            padding: 0.6rem 1rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* ── Research groups grid ── */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .group-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            transition: box-shadow .15s, border-color .15s;
+        }
+        .group-card:hover {
+            box-shadow: 0 3px 10px rgba(118,33,36,.12);
+            border-color: var(--accent);
+        }
+        .group-card h3 { font-size: 0.9rem; margin: 0 0 0.3rem; }
+        .group-card p  { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+        /* ── Members list (two columns on wider screens) ── */
+        .members-cols {
+            columns: 2;
+            column-gap: 2rem;
+        }
+        .members-cols li { break-inside: avoid; }
+
+        @media (max-width: 600px) {
+            .members-cols { columns: 1; }
+            .groups-grid  { grid-template-columns: 1fr; }
+        }
+
+        /* ── Location note ── */
+        .location-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.85rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 1.25rem;
+        }
+
+        /* ── Footer ── */
+        footer {
+            font-family: system-ui, sans-serif;
+            background: #762124;
+            color: rgba(255,255,255,.85);
+            padding: 2rem;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+        }
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: .75rem;
+            padding-bottom: .4rem;
+            border-bottom: 1px solid rgba(255,255,255,.25);
+        }
+        .footer-col a { color: rgba(255,255,255,.75); text-decoration: none; display: block; margin-bottom: .2rem; }
+        .footer-col a:hover { color: #fff; text-decoration: underline; }
+        .footer-col p  { margin: 0 0 .2rem; color: rgba(255,255,255,.75); }
+
+        .social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: .25rem; }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.12);
+            filter: invert(1);
+        }
+        .social-btn:hover { background: rgba(255,255,255,.25); }
+        .social-btn img { width: 16px; height: 16px; }
+
+        .footer-bottom {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem;
+            font-size: 12px;
+            color: rgba(255,255,255,.55);
+        }
+        .footer-bottom a { color: rgba(255,255,255,.55); text-decoration: none; }
+        .footer-bottom a:hover { color: #fff; }
+        .dot { margin: 0 6px; }
+    </style>
+</head>
+
+<body>
+
+<!-- ══════════════ TOP HEADER ══════════════ -->
+<div id="top_header">
+    <a href="https://www.aueb.gr">
+        <img class="logo_img" alt="Athens University of Economics and Business" src="resources/logo_opa.png">
+    </a>
+    <div style="flex:1"></div>
+    <div class="lang-toggle">
+        <a href="#">English</a> - <a href="#">Greek</a>
+    </div>
+</div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+    <a href="nlp_page.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="members.html">Members</a>
+    <a href="news.html">News</a>
+    <a href="projects.html">Projects</a>
+    <a href="publications.html">Publications</a>
+    <a href="software_data.html">Software &amp; Data</a>
+    <a href="theses.html">Theses</a>
+</nav>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main>
+
+    <!-- Inner page header -->
+    <header>
+        <div class="icon-container">
+            <a href="https://www.aueb.gr">
+                <img src="resources/hermes.jpg" alt="Hermes" />
+            </a>
+        </div>
+        <div class="header-text">
+            <h1>Information Processing Laboratory</h1>
+            <p>
+                <a href="http://www.cs.aueb.gr/">Department of Informatics</a> –
+                <a href="http://www.aueb.gr/">Athens University of Economics and Business</a>
+            </p>
+        </div>
+    </header>
+
+    <!-- ── About ── -->
+    <h2>About the Laboratory</h2>
+
+    <p>
+        The Information Processing Laboratory belongs to the Sector of Information Systems and Databases of the
+        <a href="https://www.dept.aueb.gr/en/cs">Department of Informatics</a> of the
+        <a href="https://www.aueb.gr/">Athens University of Economics and Business (AUEB)</a>.
+        The Laboratory supports research and teaching activities primarily in the following scientific areas:
+    </p>
+
+    <ul>
+        <li><b>Information Retrieval</b></li>
+        <li><b>Artificial Intelligence</b></li>
+        <li><b>Natural Language Processing</b></li>
+        <li><b>Machine Learning</b></li>
+        <li><b>Data Mining</b></li>
+        <li><b>Distributed Information Processing</b></li>
+        <li><b>Big Data Processing</b></li>
+        <li><b>Computer Graphics and Visual Computing</b></li>
+        <li><b>Image Processing and Computer Vision</b></li>
+    </ul>
+
+    <!-- ── Research Groups ── -->
+    <h2>Research Groups</h2>
+
+    <p>The Laboratory includes the following closely collaborating research groups:</p>
+
+    <div class="groups-grid">
+        <div class="group-card">
+            <h3><a href="http://nlp.cs.aueb.gr/">NLP Group</a></h3>
+            <p>Natural Language Processing</p>
+            <p style="font-size:0.78rem;margin-top:0.3rem;color:var(--text-muted);">
+                Prof. I. Androutsopoulos · Assoc. Prof. Th. Stafylakis · Asst. Prof. I. Pavlopoulos
+            </p>
+        </div>
+        <div class="group-card">
+            <h3><a href="http://graphics.cs.aueb.gr/">Computer Graphics Group</a></h3>
+            <p>Graphics &amp; Visual Computing</p>
+            <p style="font-size:0.78rem;margin-top:0.3rem;color:var(--text-muted);">
+                Assoc. Prof. G. Papaioannou
+            </p>
+        </div>
+        <div class="group-card">
+            <h3><a href="https://ml.cs.aueb.gr/">Machine Learning Group</a></h3>
+            <p>Machine Learning &amp; Data Science</p>
+            <p style="font-size:0.78rem;margin-top:0.3rem;color:var(--text-muted);">
+                Asst. Prof. I. Pavlopoulos · Assoc. Prof. Th. Stafylakis
+            </p>
+        </div>
+        <div class="group-card">
+            <h3>Data Science Group</h3>
+            <p>Data Science &amp; Analytics</p>
+            <p style="font-size:0.78rem;margin-top:0.3rem;color:var(--text-muted);">
+                Prof. V. Vassalos
+            </p>
+        </div>
+    </div>
+
+    <!-- ── Director ── -->
+    <h2>Director</h2>
+    <div class="director-box">
+        The Laboratory is directed by <b>Associate Professor Themos Stafylakis</b>.
+    </div>
+
+    <!-- ── Faculty Members ── -->
+    <h2>Faculty &amp; Staff Members</h2>
+
+    <p>The following faculty (DEP) and laboratory teaching staff (EDIP) of the Department of Informatics are affiliated with the Laboratory:</p>
+
+    <ul class="members-cols">
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/Ανδρουτσοπουλος-Ιων-Ιωαννης">I. Androutsopoulos</a>,
+            Professor
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/βασσαλοσ-βασιλειοσ">V. Vassalos</a>,
+            Professor
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/Καλαμπουκης-Θεοδωρος">Th. Kalamboukis</a>,
+            Professor Emeritus
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/κυριακοπουλου-αντωνια">A. Kyriakopoulos</a>,
+            EDIP member
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/παπαϊωαννου-γεωργιοσ">G. Papaioannou</a>,
+            Associate Professor
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/vasilakis-andreas-alexandros">A. Vasilakis</a>,
+            Assistant Professor
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/ipavlopoulos">I. Pavlopoulos</a>,
+            Assistant Professor
+        </li>
+        <li>
+            <a href="https://www.aueb.gr/el/faculty_page/stafylakis-themos">Th. Stafylakis</a>,
+            Associate Professor
+        </li>
+    </ul>
+
+    <!-- ── Activities ── -->
+    <h2>Research Activities</h2>
+
+    <p>
+        The Laboratory and its groups participate in national and international research and technology development
+        projects funded by both public and private sources. They support postdoctoral researchers, PhD candidates,
+        as well as MSc and undergraduate students working in the scientific areas listed above.
+        They also support, where relevant, undergraduate and postgraduate courses of the Department.
+    </p>
+
+    <p>
+        For more information about projects, publications, activities, and CVs of the faculty and EDIP members of
+        the Laboratory, please visit the websites of the respective research groups and their members.
+    </p>
+
+    <!-- ── Location ── -->
+    <h2>Location</h2>
+
+    <div class="location-box">
+        <p>
+            The Laboratory is housed in the <b>Troias building of AUEB</b>
+            (2 Troias Street, at the corner of Kimolou and Spetson streets),
+            <b>Room 301, 3rd floor</b>.
+            It is open during the regular building hours of the Troias building.
+        </p>
+        <p style="margin-top:0.5rem">
+            📍 <a href="https://www.aueb.gr/el/content/egkatastaseis" target="_blank">View campus map</a>
+        </p>
+    </div>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>Patission 76</p>
+            <p>104 34 Athens, Greece</p>
+            <a href="mailto:diekp@aueb.gr">Education: diekp@aueb.gr</a>
+            <a href="mailto:protocol@aueb.gr">Administration: protocol@aueb.gr</a>
+            <a href="mailto:webmaster@aueb.gr">Website: webmaster@aueb.gr</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Links</h4>
+            <a href="nlp_page.html">Home</a>
+            <a href="members.html">Members</a>
+            <a href="publications.html">Publications</a>
+            <a href="projects.html">Projects</a>
+            <a href="software_data.html">Software &amp; Data</a>
+            <a href="theses.html">Theses</a>
+            <a href="https://www.aueb.gr/el/sitemap" target="_blank">Sitemap</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Follow AUEB</h4>
+            <div class="social-row">
+                <a class="social-btn" href="https://www.linkedin.com/school/athens-university-of-economics-and-business/" target="_blank" title="LinkedIn">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg" alt="LinkedIn">
+                </a>
+                <a class="social-btn" href="https://twitter.com/aueb" target="_blank" title="Twitter / X">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X">
+                </a>
+                <a class="social-btn" href="https://www.youtube.com/channel/UCPncunqp3bMuAHHeCikhalg" target="_blank" title="YouTube">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg" alt="YouTube">
+                </a>
+                <a class="social-btn" href="http://www.facebook.com/auebgreece" target="_blank" title="Facebook">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook">
+                </a>
+                <a class="social-btn" href="https://www.instagram.com/aueb.gr/" target="_blank" title="Instagram">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Credits</h4>
+            <p><em>Developed by:</em></p>
+            <a href="https://www.linkedin.com/in/dimtsirmpas/" target="_blank">D. Tsirmpas</a>
+            <a href="http://galanisd.github.io" target="_blank">D. Galanis</a>
+            <p><em>Maintained by:</em></p>
+            <a href="https://www.linkedin.com/in/christos-e-vlachos/" target="_blank">Ch. Vlachos</a>
+            <a href="https://www.linkedin.com/in/n-nikolaidis/" target="_blank">N. Nikolaidis</a>
+            <a href="https://www.linkedin.com/in/sofia-eleftheriou/" target="_blank">S. Eleftheriou</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>&#xA9; 1996-2026 Athens University of Economics and Business</span>
+        <span>
+            <a href="https://www.aueb.gr/el/content/dilosi-prosvasimotitas">Accessibility</a>
+            <span class="dot">-</span>
+            <a href="https://www.aueb.gr/el/content/prostasia-prosopikon-dedomenon">Privacy Policy</a>
+        </span>
+    </div>
+</footer>
+
+</body>
+</html>
